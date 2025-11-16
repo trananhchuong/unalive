@@ -1,6 +1,5 @@
 <script>
     const { name, percentage, data, handleToggleModal, resetData } = $props();
-    console.log(resetData);
 </script>
 
 <section id="hero">
@@ -11,7 +10,7 @@
         <button onclick={handleToggleModal}>Not {name}?</button>
         <button
             onclick={() => {
-                navigator.clipboard.writeText("https://www.smoljames.com");
+                navigator.clipboard.writeText("https://github.com/trananhchuong");
                 alert("Copied :)");
             }}
             class="link-button">Copy link</button

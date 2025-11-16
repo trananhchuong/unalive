@@ -1,13 +1,19 @@
 <script lang="ts">
   import Hero from "./lib/Hero.svelte";
+  import Layout from "./lib/layouts/Layout.svelte";
 </script>
 
-<main>
-  <Hero
-    name="John"
-    percentage={50}
-    data={[]}
-    handleToggleModal={() => {}}
-    resetData={() => {}}
-  />
-</main>
+
+<Layout>
+  {#snippet headache({
+    data,
+    birthDate,
+    name,
+    percentage,
+    lifeExpectancy,
+    handleToggleModal,
+    resetData,
+  })}
+    <Hero {resetData} {name} {percentage} {data} {handleToggleModal} />
+  {/snippet}
+</Layout>
