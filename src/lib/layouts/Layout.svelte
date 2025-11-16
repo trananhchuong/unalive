@@ -121,7 +121,7 @@
 </main>
 <footer>
     <small>Created by</small>
-    <a target="_blank" href="/">
+    <a target="_blank" href="https://github.com/trananhchuong">
         <img
             src="https://media.licdn.com/dms/image/v2/D5603AQEZjh8faHjC7w/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1697116890551?e=1764806400&v=beta&t=aNKbFVGYL2Yz8Tpxec7EJbtkZiXZOmzYmzb-EDzu6uw"
             alt="pfp"
@@ -129,6 +129,8 @@
         <p>@chapter</p>
         <i class="fa-brands fa-linkedin-in"></i>
     </a>
+    <small>Inspired by</small>
+    <a target="_blank" href="https://www.smoljames.com">https://www.smoljames.com</a>
 </footer>
 
 <style></style>
