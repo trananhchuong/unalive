@@ -1,18 +1,23 @@
-<script>
-    let { handleUpdateData, handleCloseModal } = $props();
+<script lang="ts">
+    interface Props {
+        handleUpdateData: (name: string, birthDate: string, lifeExpectancy: number) => void;
+        handleCloseModal: () => void;
+    }
 
-    let name = $state("");
+    let { handleUpdateData, handleCloseModal }: Props = $props();
 
-    let currYear = new Date().getFullYear();
-    let day = $state(1);
-    let month = $state(1);
-    let year = $state(currYear);
+    let name = $state<string>("");
 
-    let lifeExpectancy = $state(80);
+    const currYear: number = new Date().getFullYear();
+    let day = $state<number>(1);
+    let month = $state<number>(1);
+    let year = $state<number>(currYear);
+
+    let lifeExpectancy = $state<number>(80);
 
     // Generate numeric options
-    const days = Array.from({ length: 31 }, (_, i) => i + 1);
-    const months = [
+    const days: number[] = Array.from({ length: 31 }, (_, i) => i + 1);
+    const months: string[] = [
         "January",
         "February",
         "March",
@@ -26,7 +31,14 @@
         "November",
         "December",
     ];
-    const years = Array.from({ length: 100 }, (_, i) => currYear - i);
+    const years: number[] = Array.from({ length: 100 }, (_, i) => currYear - i);
+
+    function formatDate(y: number, m: number, d: number): string {
+        // Zero-pad month and day to ensure Safari-compatible date format (YYYY-MM-DD)
+        const monthStr = String(m).padStart(2, '0');
+        const dayStr = String(d).padStart(2, '0');
+        return `${y}-${monthStr}-${dayStr}`;
+    }
 </script>
 
 <section id="form">
@@ -48,18 +60,18 @@
         <div>Birthday</div>
         <div class="bday">
             <select bind:value={day}>
-                {#each days as day}
-                    <option value={day}>{day}</option>
+                {#each days as d}
+                    <option value={d}>{d}</option>
                 {/each}
             </select>
             <select bind:value={month}>
-                {#each months as month, mI}
-                    <option value={mI + 1}>{month}</option>
+                {#each months as monthName, mI}
+                    <option value={mI + 1}>{monthName}</option>
                 {/each}
             </select>
             <select bind:value={year}>
-                {#each years as year}
-                    <option value={year}>{year}</option>
+                {#each years as y}
+                    <option value={y}>{y}</option>
                 {/each}
             </select>
         </div>
@@ -76,7 +88,7 @@
     </div>
     <button
         onclick={() => {
-            handleUpdateData(name, `${year}-${month}-${day}`, lifeExpectancy);
+            handleUpdateData(name, formatDate(year, month, day), lifeExpectancy);
         }}>Save</button
     >
 </section>
